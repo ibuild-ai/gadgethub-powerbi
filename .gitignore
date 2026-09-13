@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf
