@@ -1,0 +1,17 @@
+rep_id,rep_name,branch_id,branch,hire_date
+R01,Bisi Usman,B01,Ikeja (Computer Village),2023-01-01
+R02,Obinna Ogunleye,B01,Ikeja (Computer Village),2023-01-01
+R03,Chioma Ajayi,B01,Ikeja (Computer Village),2023-01-01
+R04,Kunle Bello,B01,Ikeja (Computer Village),2023-01-01
+R05,Ifeoma Lawal,B02,Lekki,2023-06-01
+R06,Emeka Afolabi,B02,Lekki,2025-03-01
+R07,Zainab Obi,B03,Wuse II,2023-01-01
+R08,Ibrahim Balogun,B03,Wuse II,2023-01-01
+R09,Ngozi Okeke,B03,Wuse II,2023-01-01
+R10,Sani Chukwu,B04,Port Harcourt,2023-01-01
+R11,Halima Okafor,B04,Port Harcourt,2023-01-01
+R12,Femi Nwosu,B04,Port Harcourt,2023-01-01
+R13,Amaka Mohammed,B05,Ibadan,2023-01-01
+R14,Musa Garba,B05,Ibadan,2023-01-01
+R15,Yetunde Eze,B06,Kano,2023-01-01
+R16,Segun Abubakar,B06,Kano,2023-01-01

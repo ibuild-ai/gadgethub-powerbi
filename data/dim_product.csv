@@ -1,0 +1,23 @@
+product_id,product,brand,category,launch_price
+P001,iPhone 13,Apple,Phones,613600.0
+P002,iPhone 14 Pro,Apple,Phones,1032400.0
+P003,iPhone X (UK used),Apple,Phones,256200.0
+P004,Samsung Galaxy S23,Samsung,Phones,748800.0
+P005,Samsung Galaxy A54,Samsung,Phones,312000.0
+P006,Tecno Camon 20,Tecno,Phones,183000.0
+P007,Infinix Hot 30,Infinix,Phones,129200.0
+P008,Redmi Note 12,Xiaomi,Phones,169400.0
+P009,Lenovo IdeaPad 3,Lenovo,Laptops,379500.0
+P010,HP Pavilion 15,HP,Laptops,580800.0
+P011,Dell Inspiron 15,Dell,Laptops,531000.0
+P012,MacBook Air M2,Apple,Laptops,1197000.0
+P013,HP EliteBook 840 (refurb),HP,Laptops,297600.0
+P014,iPad 10th Gen,Apple,Tablets,491400.0
+P015,Samsung Galaxy Tab A8,Samsung,Tablets,205700.0
+P016,Oraimo FreePods 4,Oraimo,Accessories,26300.0
+P017,Oraimo Traveler 20000mAh,Oraimo,Accessories,19900.0
+P018,Apple AirPods (3rd Gen),Apple,Accessories,182700.0
+P019,JBL Flip 6 Speaker,JBL,Accessories,124400.0
+P020,Anker 65W Charger,Anker,Accessories,34600.0
+P021,Apple Watch SE,Apple,Wearables,276000.0
+P022,Oraimo Watch 4 Plus,Oraimo,Wearables,44800.0
