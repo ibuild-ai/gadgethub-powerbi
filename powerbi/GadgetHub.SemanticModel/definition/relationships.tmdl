@@ -1,0 +1,27 @@
+relationship a04666e1-851a-4c50-adf4-b5b41627103c
+	fromColumn: Sales.product_id
+	toColumn: Products.product_id
+
+relationship 3de1aa18-bb8e-4148-b092-5dcd81a8947a
+	fromColumn: Sales.branch_id
+	toColumn: Branches.branch_id
+
+relationship 7da6c27e-b240-443f-9630-55cc75d7d242
+	fromColumn: Sales.rep_id
+	toColumn: Reps.rep_id
+
+relationship 7d5c4c81-7edb-410d-9e8d-2f0b378d52df
+	fromColumn: Sales.customer_id
+	toColumn: Customers.customer_id
+
+relationship f2078faa-ce2f-4671-91a7-253e7f3acfdf
+	fromColumn: Sales.order_date
+	toColumn: Calendar.date
+
+relationship 70d179e4-218a-4011-a12e-c3fe2c5f1528
+	fromColumn: Targets.rep_id
+	toColumn: Reps.rep_id
+
+relationship 53a82aed-7c25-486f-b567-7cc6861ec80c
+	fromColumn: Targets.month_start
+	toColumn: Calendar.date

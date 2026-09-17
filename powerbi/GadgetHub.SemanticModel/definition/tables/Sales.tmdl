@@ -1,0 +1,256 @@
+table Sales
+	lineageTag: 602616c8-ce4b-4c57-aecf-bb2f641f9b9a
+
+	measure Revenue = SUMX(Sales, Sales[quantity] * Sales[unit_price])
+		formatString: ₦#,0,,.0M
+		displayFolder: Sales
+		lineageTag: adf5d1cc-790d-4c27-90d2-40c51672d6d6
+
+	measure COGS = SUMX(Sales, Sales[quantity] * Sales[unit_cost])
+		formatString: ₦#,0,,.0M
+		displayFolder: Sales
+		lineageTag: 809cd714-d79d-4f75-81cc-ad5938e4b7df
+
+	measure 'Gross Profit' = [Revenue] - [COGS]
+		formatString: ₦#,0,,.0M
+		displayFolder: Sales
+		lineageTag: cae10779-f775-4950-9425-74d4d7a70e29
+
+	measure 'Gross Margin %' = DIVIDE([Gross Profit], [Revenue])
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: 56bd2253-1331-4925-b4fe-0191d84f05c9
+
+	measure Orders = DISTINCTCOUNT(Sales[order_id])
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 302f2cce-97f0-4307-91e3-f44fc975f9d9
+
+	measure 'Units Sold' = SUM(Sales[quantity])
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 75a95249-0649-419d-9743-f2ae093a1ea5
+
+	measure 'Avg Order Value' = DIVIDE([Revenue], [Orders])
+		formatString: ₦#,0
+		displayFolder: Sales
+		lineageTag: dda0fb3f-94e7-4b0a-96a3-8407ced21c29
+
+	measure 'Active Customers' = DISTINCTCOUNT(Sales[customer_id])
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 8ed33a8b-cdbe-4a28-b85a-968ccb0eecc4
+
+	measure 'Repeat Customer %' =
+			VAR cust = VALUES(Sales[customer_id])
+			VAR repeaters = FILTER(cust, CALCULATE(DISTINCTCOUNT(Sales[order_id])) > 1)
+			RETURN DIVIDE(COUNTROWS(repeaters), COUNTROWS(cust))
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: 404938ca-09b3-4238-9f23-4968a462097a
+
+	measure 'Revenue PY' = CALCULATE([Revenue], SAMEPERIODLASTYEAR('Calendar'[date]))
+		formatString: ₦#,0,,.0M
+		displayFolder: Time
+		lineageTag: 07cf7a3b-cc98-4975-bda5-8337c31537a9
+
+	measure 'Revenue YoY %' = DIVIDE([Revenue] - [Revenue PY], [Revenue PY])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time
+		lineageTag: a3054264-b057-40a5-b072-d0dc79ac30f4
+
+	measure 'Gross Profit PY' = CALCULATE([Gross Profit], SAMEPERIODLASTYEAR('Calendar'[date]))
+		formatString: ₦#,0,,.0M
+		displayFolder: Time
+		lineageTag: fb945125-988e-4b44-a116-f2f0f61cfa97
+
+	measure 'Gross Profit YoY %' = DIVIDE([Gross Profit] - [Gross Profit PY], [Gross Profit PY])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time
+		lineageTag: 269c92f3-2e50-4919-b1df-9c94ad092394
+
+	measure 'Revenue YTD' = TOTALYTD([Revenue], 'Calendar'[date])
+		formatString: ₦#,0,,.0M
+		displayFolder: Time
+		lineageTag: d0a0278d-3ae4-4468-8296-dab45aa102f4
+
+	measure 'Revenue Target' = SUM(Targets[revenue_target])
+		formatString: ₦#,0,,.0M
+		displayFolder: Targets
+		lineageTag: 0d6baf17-5e7e-444c-b424-2c5b0c28db1b
+
+	measure '% of Target' = DIVIDE([Revenue], [Revenue Target])
+		formatString: 0%
+		displayFolder: Targets
+		lineageTag: 97745ec1-3869-4903-b821-4425a2db3e40
+
+	measure 'Target Gap' = [Revenue] - [Revenue Target]
+		formatString: ₦#,0,,.0M;-₦#,0,,.0M
+		displayFolder: Targets
+		lineageTag: c3e8ee74-937b-43b3-a777-1e5be4a75859
+
+	measure 'Discount Given' = SUMX(Sales, Sales[quantity] * (Sales[list_price] - Sales[unit_price]))
+		formatString: ₦#,0,,.0M
+		displayFolder: Pricing
+		lineageTag: db9f6328-cb58-4f10-aabb-075046722086
+
+	measure 'Avg Discount %' = DIVIDE([Discount Given], SUMX(Sales, Sales[quantity] * Sales[list_price]))
+		formatString: 0.0%
+		displayFolder: Pricing
+		lineageTag: d8f67dff-193c-4d40-add5-eea9300eb111
+
+	measure 'Return Rate %' = DIVIDE(CALCULATE(COUNTROWS(Sales), Sales[is_returned] = TRUE()), COUNTROWS(Sales))
+		formatString: 0.0%
+		displayFolder: Quality
+		lineageTag: 785ef879-96f7-45f4-bc2f-19d2e4846cb9
+
+	measure 'Returned Revenue' = CALCULATE([Revenue], Sales[is_returned] = TRUE())
+		formatString: ₦#,0,,.0M
+		displayFolder: Quality
+		lineageTag: 8ea28675-bcd8-4eaa-a3d6-574287ec53e2
+
+	measure 'Commission (8% of GP)' = [Gross Profit] * 0.08
+		formatString: ₦#,0,.0K
+		displayFolder: Targets
+		lineageTag: 4be1de1f-0c13-4fb5-b19e-0a7b978472a2
+
+	column line_id
+		dataType: int64
+		lineageTag: d4b540d4-1d5c-4c53-af21-eaadb6381d83
+		summarizeBy: none
+		sourceColumn: line_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 6d8e1992-25f8-4db9-9683-8a396e932b8c
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: cf854878-bf10-44ab-bf4a-945ae544ea27
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_id
+		dataType: string
+		isHidden
+		lineageTag: e34ddf45-11c0-4e64-816f-ae1044b8d8fc
+		summarizeBy: none
+		sourceColumn: branch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column rep_id
+		dataType: string
+		isHidden
+		lineageTag: e2e83278-7dd9-4351-8e64-822c16fbdeaa
+		summarizeBy: none
+		sourceColumn: rep_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: fb71f48f-b440-4c60-89b2-8a10c2f0eb89
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: 732f75ef-05cc-490c-be49-2c50b2726ad1
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		lineageTag: 9597855e-8452-46fa-ad4b-c2940adc7e69
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column list_price
+		dataType: double
+		formatString: #,0
+		lineageTag: 5854cdf6-a3e5-48dc-84a5-d85015e49f3d
+		summarizeBy: none
+		sourceColumn: list_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_pct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 0855f742-3481-4478-8f52-9f58b0cdde6b
+		summarizeBy: none
+		sourceColumn: discount_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		formatString: #,0
+		lineageTag: 4689a9db-f08e-460e-9507-c7cce42449de
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: double
+		formatString: #,0
+		lineageTag: bd5f56e2-60c3-4c45-9415-396cad203177
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: 732806cf-ca88-4eb0-8909-eb98fad24452
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: d1e6137c-98fd-4310-a6f9-cb69f661e691
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_returned
+		dataType: boolean
+		lineageTag: 5b501922-987d-484b-9d59-13d708540fd7
+		summarizeBy: none
+		sourceColumn: is_returned
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_sales.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Promoted, {"line_id", "order_id", "order_date", "branch_id", "rep_id", "customer_id", "product_id", "quantity", "list_price", "discount_pct", "unit_price", "unit_cost", "channel", "payment_method", "is_returned"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"line_id", Int64.Type}, {"order_id", type text}, {"order_date", type date}, {"branch_id", type text}, {"rep_id", type text}, {"customer_id", type text}, {"product_id", type text}, {"quantity", Int64.Type}, {"list_price", type number}, {"discount_pct", type number}, {"unit_price", type number}, {"unit_cost", type number}, {"channel", type text}, {"payment_method", type text}, {"is_returned", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

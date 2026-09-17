@@ -1,0 +1,58 @@
+table Products
+	lineageTag: 105e0cdc-1efd-47c8-8807-e8c00a7bf3da
+
+	column product_id
+		dataType: string
+		isKey
+		isHidden
+		lineageTag: fd6e4a88-2f7b-4bb5-895c-ddc0c3099e35
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product
+		dataType: string
+		lineageTag: 96235f1a-f4e3-437b-88e5-4b5a76764989
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: bee3b1b4-6b79-4669-a62e-eee5c5e8cfb1
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: cb05c006-71df-42b8-99ca-80db9b0ad49a
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column launch_price
+		dataType: double
+		formatString: ₦#,0
+		lineageTag: 0d529493-e2d1-418f-b6e8-a927a79f8747
+		summarizeBy: none
+		sourceColumn: launch_price
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_product.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Promoted, {"product_id", "product", "brand", "category", "launch_price"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"product_id", type text}, {"product", type text}, {"brand", type text}, {"category", type text}, {"launch_price", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
