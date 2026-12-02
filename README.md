@@ -65,4 +65,4 @@ python scripts/build_pbip.py      # writes the Power BI project to powerbi/
 Open `powerbi/GadgetHub.pbip` in Power BI Desktop. If you move the folder, update the `DataFolder` parameter (Transform data → Manage parameters).
 
 ---
-Abduljaleel AbdulSamad · [Portfolio](https://ibuild-ai.github.io/portfolio/) · [LinkedIn](https://www.linkedin.com/in/ibuild-ai)
+Abduljaleel AbdulSamad · [Portfolio](https://ibuild-ai.github.io/data-portfolio/) · [LinkedIn](https://www.linkedin.com/in/ibuild-ai)
