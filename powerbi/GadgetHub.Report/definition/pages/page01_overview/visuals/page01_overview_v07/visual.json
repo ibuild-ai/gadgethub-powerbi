@@ -28,7 +28,7 @@
               },
               "queryRef": "Sales.Revenue YoY %",
               "nativeQueryRef": "Revenue YoY %",
-              "displayName": "Revenue vs last year"
+              "displayName": "Revenue growth (YTD vs last year)"
             }
           ]
         }
@@ -53,6 +53,13 @@
               "expr": {
                 "Literal": {
                   "Value": "24D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

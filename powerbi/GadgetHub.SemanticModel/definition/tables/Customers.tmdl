@@ -1,10 +1,10 @@
 table Customers
-	lineageTag: 90cc867a-c841-4b5e-b794-7f83e26479f8
+	lineageTag: 38fb23d9-2947-43bf-91de-5d746a2d937a
 
 	column customer_id
 		dataType: string
 		isKey
-		lineageTag: 2e31228c-98d6-41de-bf82-6abd12a2e595
+		lineageTag: d8b0ad0b-3f06-4321-b512-3bbb1c3145e5
 		summarizeBy: none
 		sourceColumn: customer_id
 
@@ -12,7 +12,7 @@ table Customers
 
 	column customer_type
 		dataType: string
-		lineageTag: 4e2829b2-edc4-42c6-ac37-3b41f2446ae5
+		lineageTag: 257c8fa1-3908-4b73-9d1f-c388a8170274
 		summarizeBy: none
 		sourceColumn: customer_type
 
@@ -21,7 +21,7 @@ table Customers
 	column home_branch_id
 		dataType: string
 		isHidden
-		lineageTag: db1a0c36-bcd9-4607-9aae-9e1282b239dc
+		lineageTag: f790d788-808e-4fa2-9d9c-1fa84549cca8
 		summarizeBy: none
 		sourceColumn: home_branch_id
 
@@ -29,7 +29,7 @@ table Customers
 
 	column loyalty_member
 		dataType: boolean
-		lineageTag: b176dd20-89c1-410b-82ef-06294058b78f
+		lineageTag: b7e71279-11b1-40f4-9424-1abe9bd96c08
 		summarizeBy: none
 		sourceColumn: loyalty_member
 

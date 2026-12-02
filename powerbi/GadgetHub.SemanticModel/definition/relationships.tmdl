@@ -1,27 +1,27 @@
-relationship a04666e1-851a-4c50-adf4-b5b41627103c
+relationship 178c7e82-820b-455c-aa3b-50ab4625d8f4
 	fromColumn: Sales.product_id
 	toColumn: Products.product_id
 
-relationship 3de1aa18-bb8e-4148-b092-5dcd81a8947a
+relationship 0a36e499-d0ee-431e-b3fc-d111c71f29b2
 	fromColumn: Sales.branch_id
 	toColumn: Branches.branch_id
 
-relationship 7da6c27e-b240-443f-9630-55cc75d7d242
+relationship 0650c606-6aed-4650-a74a-31fa760e3f4c
 	fromColumn: Sales.rep_id
 	toColumn: Reps.rep_id
 
-relationship 7d5c4c81-7edb-410d-9e8d-2f0b378d52df
+relationship 6ccb6e1f-abdf-4ce8-8f29-e6b724fd5284
 	fromColumn: Sales.customer_id
 	toColumn: Customers.customer_id
 
-relationship f2078faa-ce2f-4671-91a7-253e7f3acfdf
+relationship bc6a324a-2732-4513-a5cc-5e3fef6fa7f4
 	fromColumn: Sales.order_date
 	toColumn: Calendar.date
 
-relationship 70d179e4-218a-4011-a12e-c3fe2c5f1528
+relationship 0e1c1a6d-bf84-4bae-aac6-6965b8acec5e
 	fromColumn: Targets.rep_id
 	toColumn: Reps.rep_id
 
-relationship 53a82aed-7c25-486f-b567-7cc6861ec80c
+relationship b8210cbe-a7d1-4408-9e77-c8d3b15c8915
 	fromColumn: Targets.month_start
 	toColumn: Calendar.date

@@ -36,9 +36,13 @@ sales = Table("Sales", "fact_sales.csv", [
 VAR repeaters = FILTER(cust, CALCULATE(DISTINCTCOUNT(Sales[order_id])) > 1)
 RETURN DIVIDE(COUNTROWS(repeaters), COUNTROWS(cust))""", "0.0%", "Customers"),
     M("Revenue PY", "CALCULATE([Revenue], SAMEPERIODLASTYEAR('Calendar'[date]))", "₦#,0,,.0M", "Time"),
-    M("Revenue YoY %", "DIVIDE([Revenue] - [Revenue PY], [Revenue PY])", "+0.0%;-0.0%;0.0%", "Time"),
+    M("Revenue YoY %", """VAR cur = CALCULATE([Revenue], DATESYTD('Calendar'[date]))
+VAR prev = CALCULATE([Revenue], SAMEPERIODLASTYEAR(DATESYTD('Calendar'[date])))
+RETURN DIVIDE(cur - prev, prev)""", "+0.0%;-0.0%;0.0%", "Time"),
     M("Gross Profit PY", "CALCULATE([Gross Profit], SAMEPERIODLASTYEAR('Calendar'[date]))", "₦#,0,,.0M", "Time"),
-    M("Gross Profit YoY %", "DIVIDE([Gross Profit] - [Gross Profit PY], [Gross Profit PY])", "+0.0%;-0.0%;0.0%", "Time"),
+    M("Gross Profit YoY %", """VAR cur = CALCULATE([Gross Profit], DATESYTD('Calendar'[date]))
+VAR prev = CALCULATE([Gross Profit], SAMEPERIODLASTYEAR(DATESYTD('Calendar'[date])))
+RETURN DIVIDE(cur - prev, prev)""", "+0.0%;-0.0%;0.0%", "Time"),
     M("Revenue YTD", "TOTALYTD([Revenue], 'Calendar'[date])", "₦#,0,,.0M", "Time"),
     M("Revenue Target", "SUM(Targets[revenue_target])", "₦#,0,,.0M", "Targets"),
     M("% of Target", "DIVIDE([Revenue], [Revenue Target])", "0%", "Targets"),
@@ -47,7 +51,7 @@ RETURN DIVIDE(COUNTROWS(repeaters), COUNTROWS(cust))""", "0.0%", "Customers"),
     M("Avg Discount %", "DIVIDE([Discount Given], SUMX(Sales, Sales[quantity] * Sales[list_price]))", "0.0%", "Pricing"),
     M("Return Rate %", "DIVIDE(CALCULATE(COUNTROWS(Sales), Sales[is_returned] = TRUE()), COUNTROWS(Sales))", "0.0%", "Quality"),
     M("Returned Revenue", "CALCULATE([Revenue], Sales[is_returned] = TRUE())", "₦#,0,,.0M", "Quality"),
-    M("Commission (8% of GP)", "[Gross Profit] * 0.08", "₦#,0,.0K", "Targets"),
+    M("Commission (8% of GP)", "[Gross Profit] * 0.08", "₦#,0,,.0M", "Targets"),
 ])
 products = Table("Products", "dim_product.csv", [
     C("product_id", "string", is_key=True, hidden=True), C("product", "string"), C("brand", "string"),
@@ -127,7 +131,7 @@ overview = Page("overview", "Executive overview", [
     card(24, 92, "Revenue", "Revenue"),
     card(232, 92, "Gross Profit", "Gross profit"),
     card(440, 92, "Gross Margin %", "Gross margin"),
-    card(648, 92, "Revenue YoY %", "Revenue vs last year"),
+    card(648, 92, "Revenue YoY %", "Revenue growth (YTD vs last year)"),
     card(856, 92, "Orders", "Orders"),
     card(1064, 92, "Avg Order Value", "Avg order value"),
     V("lineChart", 24, 204, 760, 248, roles={"Category": [(col("Calendar", "month_start"), "Month")],
@@ -179,7 +183,7 @@ branch_page = Page("branches", "Branches and customers", [
     *slicers(),
     V("tableEx", 24, 92, 760, 250, roles={"Values": [
         (col("Branches", "branch"), "Branch"), (col("Branches", "region"), "Region"), (m("Revenue"), "Revenue"),
-        (m("Revenue YoY %"), "Revenue YoY"), (m("Gross Margin %"), "Margin"), (m("Avg Discount %"), "Avg discount"),
+        (m("Revenue YoY %"), "Growth (YTD)"), (m("Gross Margin %"), "Margin"), (m("Avg Discount %"), "Avg discount"),
         (m("Orders"), "Orders"), (m("Avg Order Value"), "AOV"),
     ]}, title="Branch scorecard", sort=(m("Revenue"), "Descending")),
     bar("clusteredBarChart", 800, 92, 456, 250, (col("Branches", "branch"), "Branch"),
@@ -193,6 +197,19 @@ branch_page = Page("branches", "Branches and customers", [
       title="Orders by payment method"),
 ])
 
+
+def no_display_units(pages):
+    """Money measures are already scaled to millions in their format strings, so turn off auto display units."""
+    none = lit(1)
+    for pg in pages:
+        for v in pg.visuals:
+            if v.vtype in ("textbox", "slicer", "tableEx"):
+                continue
+            labels = v.objects.setdefault("labels", [{"properties": {}}])
+            labels[0]["properties"]["labelDisplayUnits"] = none
+            if v.vtype != "card" and v.vtype != "donutChart":
+                v.objects.setdefault("valueAxis", [{"properties": {}}])[0]["properties"]["labelDisplayUnits"] = none
+
 THEME = {
     "name": "GadgetHub",
     "dataColors": [NAVY, ORANGE, TEAL, "#7A5195", "#EF5675", "#FFA600", "#58508D", GREY],
@@ -201,6 +218,7 @@ THEME = {
 }
 
 if __name__ == "__main__":
+    no_display_units([overview, product_page, team_page, branch_page])
     out = write_project(ROOT / "powerbi", "GadgetHub", ROOT / "data",
                         [sales, products, branches, reps, customers, calendar, targets], RELS,
                         [overview, product_page, team_page, branch_page], THEME)

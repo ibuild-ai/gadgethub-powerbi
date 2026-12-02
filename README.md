@@ -8,7 +8,7 @@ This is version 2 of [GadgetHub](https://github.com/ibuild-ai/GadgetHub). Versio
 
 ![Executive overview](images/gadgethub-overview.png)
 
-📄 [Full report as PDF](images/GadgetHub.pdf) · 📊 [Power BI file](GadgetHub.pbix) · 🗂️ [Power BI project source (PBIP)](powerbi/)
+📄 [All four pages as PDF](images/GadgetHub.pdf) · 🗂️ [Power BI project (open `powerbi/GadgetHub.pbip` in Power BI Desktop)](powerbi/)
 
 ## Key findings
 
@@ -29,6 +29,12 @@ This is version 2 of [GadgetHub](https://github.com/ibuild-ai/GadgetHub). Versio
 4. **Branches and customers:** branch scorecard with YoY growth, margin by branch, monthly trend by branch, customer types, payment methods
 
 All pages filter by year, branch and product category.
+
+| Product profitability | Sales team |
+|---|---|
+| ![Products](images/gadgethub-products.png) | ![Sales team](images/gadgethub-team.png) |
+
+![Branches and customers](images/gadgethub-branches.png)
 
 ## Data model
 

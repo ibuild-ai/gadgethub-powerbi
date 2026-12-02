@@ -1,11 +1,11 @@
 table Branches
-	lineageTag: d0cfa0be-ffb5-4820-adda-b77865fa13fd
+	lineageTag: fb103a48-9c1b-4a66-8cf6-40939257966c
 
 	column branch_id
 		dataType: string
 		isKey
 		isHidden
-		lineageTag: 43a53e04-a8b6-48e3-886a-2fedbd3fbb5c
+		lineageTag: ccee281b-6938-4c77-b051-7208969e1b13
 		summarizeBy: none
 		sourceColumn: branch_id
 
@@ -13,7 +13,7 @@ table Branches
 
 	column branch
 		dataType: string
-		lineageTag: 9279273c-560c-4992-9f95-c8774c5b528a
+		lineageTag: 6eea07ca-c720-4f55-bb1e-fde6eed8eed3
 		summarizeBy: none
 		sourceColumn: branch
 
@@ -21,7 +21,7 @@ table Branches
 
 	column city
 		dataType: string
-		lineageTag: 7f8a4718-22eb-4283-be87-dfeff2cb146a
+		lineageTag: 04e4c4bf-c512-470f-a4bc-bde2030d4479
 		summarizeBy: none
 		sourceColumn: city
 
@@ -29,7 +29,7 @@ table Branches
 
 	column state
 		dataType: string
-		lineageTag: 68c712c5-2743-4aba-b304-106a334e457a
+		lineageTag: c11b8581-6371-41bc-b144-7d4a55fb3b84
 		summarizeBy: none
 		sourceColumn: state
 
@@ -37,7 +37,7 @@ table Branches
 
 	column region
 		dataType: string
-		lineageTag: 3a12bbc2-d205-46a6-a4e5-6c9fd9fb282c
+		lineageTag: 7981e93c-a722-4a2f-bfd6-60d21a6bb42c
 		summarizeBy: none
 		sourceColumn: region
 
@@ -46,7 +46,7 @@ table Branches
 	column opened
 		dataType: dateTime
 		formatString: mmm yyyy
-		lineageTag: 75184f97-e7da-4456-94b7-8e1f7cb0e250
+		lineageTag: 7af288a0-a913-42a5-9c22-4bef28b37471
 		summarizeBy: none
 		sourceColumn: opened
 

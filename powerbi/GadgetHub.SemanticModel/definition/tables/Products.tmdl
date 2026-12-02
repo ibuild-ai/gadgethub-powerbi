@@ -1,11 +1,11 @@
 table Products
-	lineageTag: 105e0cdc-1efd-47c8-8807-e8c00a7bf3da
+	lineageTag: 70722379-da2f-4cfc-a8c9-63da2ccd2712
 
 	column product_id
 		dataType: string
 		isKey
 		isHidden
-		lineageTag: fd6e4a88-2f7b-4bb5-895c-ddc0c3099e35
+		lineageTag: 3235c5f0-3026-45bf-9448-90eadf980888
 		summarizeBy: none
 		sourceColumn: product_id
 
@@ -13,7 +13,7 @@ table Products
 
 	column product
 		dataType: string
-		lineageTag: 96235f1a-f4e3-437b-88e5-4b5a76764989
+		lineageTag: 0adcb6e1-1149-4973-b9b6-24a9fd1b2190
 		summarizeBy: none
 		sourceColumn: product
 
@@ -21,7 +21,7 @@ table Products
 
 	column brand
 		dataType: string
-		lineageTag: bee3b1b4-6b79-4669-a62e-eee5c5e8cfb1
+		lineageTag: 8e781012-4dbe-413a-8113-43849bb2e262
 		summarizeBy: none
 		sourceColumn: brand
 
@@ -29,7 +29,7 @@ table Products
 
 	column category
 		dataType: string
-		lineageTag: cb05c006-71df-42b8-99ca-80db9b0ad49a
+		lineageTag: 7408cf48-c561-4747-bbeb-ac586cf52645
 		summarizeBy: none
 		sourceColumn: category
 
@@ -38,7 +38,7 @@ table Products
 	column launch_price
 		dataType: double
 		formatString: ₦#,0
-		lineageTag: 0d529493-e2d1-418f-b6e8-a927a79f8747
+		lineageTag: e810f07b-4ad1-4f85-93a9-3eb2421bb537
 		summarizeBy: none
 		sourceColumn: launch_price
 

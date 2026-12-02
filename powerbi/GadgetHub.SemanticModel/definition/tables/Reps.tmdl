@@ -1,11 +1,11 @@
 table Reps
-	lineageTag: 3118e202-8cc5-4a80-a71b-9b5b89f9d5b9
+	lineageTag: 7bdf615c-cdf3-410c-9171-2ce50ff19bc5
 
 	column rep_id
 		dataType: string
 		isKey
 		isHidden
-		lineageTag: 09905f72-29a4-40c5-8f1c-c8c3c771cde9
+		lineageTag: 3edcebe0-bfd9-4f41-89e2-b188e5fa8004
 		summarizeBy: none
 		sourceColumn: rep_id
 
@@ -13,7 +13,7 @@ table Reps
 
 	column rep_name
 		dataType: string
-		lineageTag: 5a66213e-74b0-4f06-aa18-544c4664a7f8
+		lineageTag: 2b4d77c5-0646-42ba-8171-63bf15b075c1
 		summarizeBy: none
 		sourceColumn: rep_name
 
@@ -22,7 +22,7 @@ table Reps
 	column branch_id
 		dataType: string
 		isHidden
-		lineageTag: 8039091d-f94e-47e9-9bde-df9341431d31
+		lineageTag: ae6224fe-8e48-4fea-8b87-00c6376f7941
 		summarizeBy: none
 		sourceColumn: branch_id
 
@@ -30,7 +30,7 @@ table Reps
 
 	column branch
 		dataType: string
-		lineageTag: bc9d4725-1703-4641-98ce-e2547d8047c0
+		lineageTag: 14b2c944-69c1-4799-8826-7bc8d9c4385b
 		summarizeBy: none
 		sourceColumn: branch
 
@@ -39,7 +39,7 @@ table Reps
 	column hire_date
 		dataType: dateTime
 		formatString: mmm yyyy
-		lineageTag: f34560b0-4fbe-4415-b8ac-196c1761b941
+		lineageTag: f73ab97e-1227-4744-983a-653ee8551e0a
 		summarizeBy: none
 		sourceColumn: hire_date
 

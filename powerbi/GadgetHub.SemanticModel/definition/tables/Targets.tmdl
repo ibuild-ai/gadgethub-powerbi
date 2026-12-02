@@ -1,10 +1,10 @@
 table Targets
-	lineageTag: 735751ea-a279-4229-9bdf-dd12685e998d
+	lineageTag: 6c574667-9ebe-4de7-87da-68c956f709cb
 
 	column rep_id
 		dataType: string
 		isHidden
-		lineageTag: 5e339333-9684-48b5-8056-31ca04f7917e
+		lineageTag: 44447bac-36ad-492b-926b-2d6a9982dec1
 		summarizeBy: none
 		sourceColumn: rep_id
 
@@ -14,7 +14,7 @@ table Targets
 		dataType: dateTime
 		isHidden
 		formatString: mmm yyyy
-		lineageTag: 60452684-8d3c-4c84-b5a6-7189ff369c4b
+		lineageTag: cf3698a8-603a-46ef-bf6e-0190f18505aa
 		summarizeBy: none
 		sourceColumn: month_start
 
@@ -23,7 +23,7 @@ table Targets
 	column revenue_target
 		dataType: double
 		formatString: ₦#,0
-		lineageTag: ecdac834-becd-470d-b44c-35d48baa5ecf
+		lineageTag: 4fff6317-0077-4233-91df-c650634acc91
 		summarizeBy: sum
 		sourceColumn: revenue_target
 

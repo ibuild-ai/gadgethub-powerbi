@@ -73,7 +73,7 @@
               },
               "queryRef": "Sales.Revenue YoY %",
               "nativeQueryRef": "Revenue YoY %",
-              "displayName": "Revenue YoY"
+              "displayName": "Growth (YTD)"
             },
             {
               "field": {
