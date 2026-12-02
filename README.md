@@ -8,17 +8,17 @@ This is version 2 of [GadgetHub](https://github.com/ibuild-ai/GadgetHub). Versio
 
 ![Executive overview](images/gadgethub-overview.png)
 
-📊 [Download the Power BI file (.pbix)](powerbi/GadgetHub.pbix) · 📄 [All four pages as PDF](images/GadgetHub.pdf) · 🗂️ [Power BI project source (PBIP)](powerbi/)
+🗣️ **[Findings deck (PDF)](deck/GadgetHub_Operations_Review.pdf)** · [PowerPoint](deck/GadgetHub_Operations_Review.pptx) · 📊 [Download the Power BI file (.pbix)](powerbi/GadgetHub.pbix) · 📄 [All four pages as PDF](images/GadgetHub.pdf) · 🗂️ [Power BI project source (PBIP)](powerbi/)
 
 ## Key findings
 
 | | |
 |---|---|
 | **Growing, but more slowly** | Revenue for Jan–Nov rose **27%** in 2025 and **19%** in 2026, to ₦13.1bn year to date at an 11.2% gross margin |
-| **Lekki is the growth engine** | The newest branch grew revenue **2.4× in two years** (₦1.57bn → ₦3.69bn) and overtook Ikeja (Computer Village) |
-| **Kano discounts away its margin** | An average discount of **8.6%**, about twice the chain average, leaves Kano at a **7.5% margin** against 12–13% at Wuse II and Lekki |
+| **Lekki is the growth engine** | Comparing January–November each year, the newest branch grew revenue **2.7× in two years** (₦1.34bn → ₦3.69bn) and overtook Ikeja (Computer Village) |
+| **Kano discounts away its margin** | An average discount of **9.5%**, against a chain average of 5.7%, leaves Kano at a **7.5% margin** against 12–13% at Wuse II and Lekki |
 | **Best sellers ≠ best earners** | Power banks and budget phones lead on units. HP Pavilion and iPhone 13 lead on gross profit. Accessories earn **21% margin** against **10%** on laptops. |
-| **The top seller needs a closer look** | The rep with the third-highest revenue gives the deepest discounts (8.7%) and earns a 7.6% margin, the profile of a rep buying volume with price |
+| **The top seller needs a closer look** | The rep with the third-highest revenue gives the deepest discounts (9.4%) and earns a 7.6% margin, the profile of a rep buying volume with price |
 | **Social selling matters** | WhatsApp and Instagram bring in **40%** of revenue, almost as much as walk-in sales |
 
 ## Pages
