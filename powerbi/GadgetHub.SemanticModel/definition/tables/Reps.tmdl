@@ -3,8 +3,8 @@ table Reps
 
 	column rep_id
 		dataType: string
-		isKey
 		isHidden
+		isKey
 		lineageTag: 3edcebe0-bfd9-4f41-89e2-b188e5fa8004
 		summarizeBy: none
 		sourceColumn: rep_id
@@ -45,6 +45,8 @@ table Reps
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition Reps = m
 		mode: import
 		source =
@@ -57,3 +59,4 @@ table Reps
 				    Typed
 
 	annotation PBI_ResultType = Table
+

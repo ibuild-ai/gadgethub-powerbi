@@ -47,3 +47,4 @@ table Customers
 				    Typed
 
 	annotation PBI_ResultType = Table
+

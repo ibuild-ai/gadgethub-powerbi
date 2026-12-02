@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "page02_products_v02",
   "position": {
     "x": 996,
     "y": 16,
     "z": 2000,
-    "width": 128,
     "height": 56,
+    "width": 128,
     "tabOrder": 2000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "Branches.branch",
               "nativeQueryRef": "branch",
+              "active": true,
               "displayName": "Branch"
             }
           ]
@@ -69,7 +70,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -128,6 +128,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

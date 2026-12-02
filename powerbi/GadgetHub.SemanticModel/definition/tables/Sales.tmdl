@@ -145,6 +145,8 @@ table Sales
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column branch_id
 		dataType: string
 		isHidden
@@ -260,3 +262,4 @@ table Sales
 				    Typed
 
 	annotation PBI_ResultType = Table
+

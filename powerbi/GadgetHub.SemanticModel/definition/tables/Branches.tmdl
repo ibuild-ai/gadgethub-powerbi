@@ -3,8 +3,8 @@ table Branches
 
 	column branch_id
 		dataType: string
-		isKey
 		isHidden
+		isKey
 		lineageTag: ccee281b-6938-4c77-b051-7208969e1b13
 		summarizeBy: none
 		sourceColumn: branch_id
@@ -52,6 +52,8 @@ table Branches
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition Branches = m
 		mode: import
 		source =
@@ -64,3 +66,4 @@ table Branches
 				    Typed
 
 	annotation PBI_ResultType = Table
+

@@ -3,8 +3,8 @@ table Products
 
 	column product_id
 		dataType: string
-		isKey
 		isHidden
+		isKey
 		lineageTag: 3235c5f0-3026-45bf-9448-90eadf980888
 		summarizeBy: none
 		sourceColumn: product_id
@@ -56,3 +56,4 @@ table Products
 				    Typed
 
 	annotation PBI_ResultType = Table
+

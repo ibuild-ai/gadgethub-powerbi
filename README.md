@@ -8,7 +8,7 @@ This is version 2 of [GadgetHub](https://github.com/ibuild-ai/GadgetHub). Versio
 
 ![Executive overview](images/gadgethub-overview.png)
 
-📄 [All four pages as PDF](images/GadgetHub.pdf) · 🗂️ [Power BI project (open `powerbi/GadgetHub.pbip` in Power BI Desktop)](powerbi/)
+📊 [Download the Power BI file (.pbix)](powerbi/GadgetHub.pbix) · 📄 [All four pages as PDF](images/GadgetHub.pdf) · 🗂️ [Power BI project source (PBIP)](powerbi/)
 
 ## Key findings
 

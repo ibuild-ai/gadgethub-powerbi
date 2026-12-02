@@ -7,9 +7,11 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-	annotation PBI_QueryOrder = ["DataFolder", "Sales", "Products", "Branches", "Reps", "Customers", "Calendar", "Targets"]
+annotation PBI_QueryOrder = ["DataFolder", "Sales", "Products", "Branches", "Reps", "Customers", "Calendar", "Targets"]
 
-	annotation __PBI_TimeIntelligenceEnabled = 0
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table Sales
 ref table Products
@@ -18,3 +20,6 @@ ref table Reps
 ref table Customers
 ref table Calendar
 ref table Targets
+
+ref cultureInfo en-US
+

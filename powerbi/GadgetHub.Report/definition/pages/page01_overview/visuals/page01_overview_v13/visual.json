@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "page01_overview_v13",
   "position": {
     "x": 800,
     "y": 468,
     "z": 13000,
-    "width": 456,
     "height": 236,
+    "width": 456,
     "tabOrder": 13000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "Sales.channel",
               "nativeQueryRef": "channel",
+              "active": true,
               "displayName": "Channel"
             }
           ]
@@ -75,7 +76,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -141,6 +141,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

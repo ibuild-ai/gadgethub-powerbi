@@ -20,6 +20,8 @@ table Targets
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column revenue_target
 		dataType: double
 		formatString: ₦#,0
@@ -41,3 +43,4 @@ table Targets
 				    Typed
 
 	annotation PBI_ResultType = Table
+

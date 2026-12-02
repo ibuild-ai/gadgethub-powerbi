@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "page01_overview_v12",
   "position": {
     "x": 24,
     "y": 468,
     "z": 12000,
-    "width": 760,
     "height": 236,
+    "width": 760,
     "tabOrder": 12000
   },
   "visual": {
@@ -28,26 +28,8 @@
               },
               "queryRef": "Branches.branch",
               "nativeQueryRef": "branch",
+              "active": true,
               "displayName": "Branch"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Sales"
-                    }
-                  },
-                  "Property": "Revenue"
-                }
-              },
-              "queryRef": "Sales.Revenue",
-              "nativeQueryRef": "Revenue",
-              "displayName": "Revenue"
             }
           ]
         },
@@ -67,6 +49,25 @@
               "queryRef": "Calendar.year",
               "nativeQueryRef": "year",
               "displayName": "Year"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Revenue"
+                }
+              },
+              "queryRef": "Sales.Revenue",
+              "nativeQueryRef": "Revenue",
+              "displayName": "Revenue"
             }
           ]
         }
@@ -125,7 +126,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -191,6 +191,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

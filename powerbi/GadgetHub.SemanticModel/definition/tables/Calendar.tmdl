@@ -12,6 +12,8 @@ table Calendar
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column year
 		dataType: int64
 		formatString: 0
@@ -64,6 +66,8 @@ table Calendar
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column weekday
 		dataType: string
 		lineageTag: 9d9ee2d5-d5db-4b7a-8edf-f3afe4c0dfb3
@@ -94,3 +98,4 @@ table Calendar
 				    Typed
 
 	annotation PBI_ResultType = Table
+

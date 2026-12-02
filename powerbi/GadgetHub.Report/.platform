@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "GadgetHub"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0650a017-01fd-437b-8718-bdbcb70641d3"
+  }
+}

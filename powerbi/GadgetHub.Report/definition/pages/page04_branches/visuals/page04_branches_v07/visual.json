@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "page04_branches_v07",
   "position": {
     "x": 800,
     "y": 356,
     "z": 7000,
-    "width": 220,
     "height": 348,
+    "width": 220,
     "tabOrder": 7000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "Customers.customer_type",
               "nativeQueryRef": "customer_type",
+              "active": true,
               "displayName": "Customer type"
             }
           ]
@@ -123,7 +124,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -189,6 +189,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }
