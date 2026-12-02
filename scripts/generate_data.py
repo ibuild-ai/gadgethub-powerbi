@@ -1,11 +1,11 @@
-"""Generate the GadgetHub v2 dataset: a simulated Nigerian gadget retailer.
+"""Generate the GadgetHub v2 dataset: synthetic data modelled on a real Nigerian gadget retail engagement.
 
 Star schema written to data/ as CSV:
   fact_sales      one row per order line
   fact_targets    monthly revenue target per sales rep
   dim_product, dim_branch, dim_rep, dim_customer, dim_date
 
-The simulation bakes in realistic patterns so the dashboard has a story to tell:
+The generator builds in realistic patterns so the dashboard has a story to tell:
 naira depreciation pushes prices up in 2024, December and back-to-school peaks,
 a fast-growing Lekki branch, heavy discounting in Kano, high-margin accessories,
 and a refurbished laptop line with a high return rate.

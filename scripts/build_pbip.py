@@ -122,7 +122,7 @@ def bar(vtype, x, y, w, h, cat, values, title, sort_measure=None, series=None, l
 
 
 overview = Page("overview", "Executive overview", [
-    header("GadgetHub Operations Dashboard", "Six branches · Jan 2024 to Nov 2026 · simulated retailer data"),
+    header("GadgetHub Operations Dashboard", "Six branches · Jan 2024 to Nov 2026 · synthetic data modelled on a real retail engagement"),
     *slicers(),
     card(24, 92, "Revenue", "Revenue"),
     card(232, 92, "Gross Profit", "Gross profit"),
